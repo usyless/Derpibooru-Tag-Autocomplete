@@ -3,7 +3,7 @@
 
     // set browser to chrome if not in firefox
     /** @type {typeof browser} */
-    const extension = (Number((browser || chrome).runtime.getManifest().manifest_version) === 2) ? browser : (() => {
+    const extension = (Number((globalThis.browser || chrome).runtime.getManifest().manifest_version) === 2) ? globalThis.browser : (() => {
         return chrome;
     })();
 
@@ -67,7 +67,7 @@
                             file.text().then((data) => {
                                 setStorage({'local_autocomplete_current_file_name': file.name});
                                 document.getElementById('local_autocomplete_current_file_name').textContent = file.name;
-                                return browser.runtime.sendMessage({type: 'local_autocomplete_set', data});
+                                return extension.runtime.sendMessage({type: 'local_autocomplete_set', data});
                             }).then(() => alert("Successfully saved tags!"));
                     });
                     document.body.appendChild(i);
@@ -104,7 +104,7 @@
                 button: 'Clear all stored local autocomplete caches',
                 class: ['warning'],
                 onclick: () => {
-                    browser.runtime.sendMessage({type: 'clear_all_autocomplete'}).then(() => {
+                    extension.runtime.sendMessage({type: 'clear_all_autocomplete'}).then(() => {
                         alert("Successfully cleared all local autocomplete caches");
                         window.location.reload();
                     });
